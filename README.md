@@ -223,20 +223,35 @@ The landing page connects to DebateAI backend instances using query parameters:
 
 ---
 
+## 🛠️ Development
+
+### Before Opening a Pull Request
+
+1. **Tests:** Any new functionality or bug fix **must** be accompanied by automated unit or integration tests in `src/**/__tests__/`. Make sure all tests pass:
+   ```bash
+   npm test
+   ```
+2. **Linting:** Your code must pass linting with zero warnings:
+   ```bash
+   npm run lint
+   ```
+3. **Production build:** Verify the production bundle builds without errors:
+   ```bash
+   npm run build
+   ```
+
+### Code Style & Architecture
+
+- **Core Framework:** Built using **Vite 8** and **React 19** with client-side state handling.
+- **Tailwind CSS v4:** Use theme tokens and semantic CSS custom properties defined in `src/index.css` (`var(--brand-orange)`, `var(--surface)`, `var(--text)`). Avoid hardcoded colors.
+- **Client-Side Security:** Any user-supplied server URL must be validated and sanitized using `normalize()` in `src/lib/connect.js` before redirection or storage.
+- **Documentation:** All documentation, comments, and communication must be provided in English.
+
+---
+
 ## 🤝 Contributing
 
-Contributions are always welcome! Whether you are fixing bugs, improving the user experience, enhancing documentation, or adding new features:
-
-1. Read our [`CONTRIBUTING.md`](CONTRIBUTING.md) and [`DCO.md`](DCO.md).
-2. Fork the repository and create your feature branch:
-   ```bash
-   git checkout -b feat/your-feature-name
-   ```
-3. Commit your changes following conventional commit syntax:
-   ```bash
-   git commit -m "feat: description of changes"
-   ```
-4. Push to your branch and open a Pull Request.
+Please follow AOSSIE's [Contribution Guidelines](CONTRIBUTING.md). All commits must comply with our Developer Certificate of Origin ([`DCO.md`](DCO.md)).
 
 ### 💬 Community & Support
 
